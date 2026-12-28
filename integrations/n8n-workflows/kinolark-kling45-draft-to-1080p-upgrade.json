@@ -1,0 +1,726 @@
+{
+  "name": "Kinolark — Kling 4.5 Cheap 480p Draft to 1080p Master Upgrade Pipeline",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Kling 4.5 Two-Stage 480p Draft -> 1080p Master Upgrade\n\nCut production render spend by **up to 73%** while iterating on motion and framing:\n1. **Stage 1 (`video-kling-4.5-480p`)**: Generate fast 480p drafts (up to 45s with native audio) at **$0.046/s** (**$0.031/s** with +50% top-up bonus).\n2. **Approval Gate**: Inspect `draft_480p_video_url` (or insert a Slack / Telegram / Webhook approval step).\n3. **Stage 2 (`video-kling-4.5-1080p` + `draft_task_id`)**: Upgrade the exact approved 480p `task_id` directly to a crisp **1080p Master** ($0.172/s PAYG, $0.115/s with bonus) without losing motion!\n\nSet `KINOLARK_API_KEY` in n8n env vars. Get a key + 1 free 12s clip at **https://kinolark.com**",
+        "height": 250,
+        "width": 780,
+        "color": 5
+      },
+      "id": "b2c3d4e5-0001-4000-8000-000000000001",
+      "name": "Workflow Overview",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        140,
+        60
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "b2c3d4e5-0002-4000-8000-000000000002",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        160,
+        400
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "brief-1",
+              "name": "prompt",
+              "value": "Wide anamorphic cinema shot of an electric hypercar drifting around an alpine hairpin turn at golden hour, tire smoke catching warm sunset rays, deep motor whine and tire roar audio",
+              "type": "string"
+            },
+            {
+              "id": "brief-2",
+              "name": "duration",
+              "value": 10,
+              "type": "number"
+            },
+            {
+              "id": "brief-3",
+              "name": "aspect_ratio",
+              "value": "16:9",
+              "type": "string"
+            },
+            {
+              "id": "brief-4",
+              "name": "generate_audio",
+              "value": true,
+              "type": "boolean"
+            },
+            {
+              "id": "brief-5",
+              "name": "approve_for_1080p",
+              "value": true,
+              "type": "boolean"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "b2c3d4e5-0003-4000-8000-000000000003",
+      "name": "Draft Shot Brief",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        380,
+        400
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.kinolark.com/v1/videos",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{ $env.KINOLARK_API_KEY }}"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "User-Agent",
+              "value": "Kinolark-n8n/1.0.0"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ model: 'video-kling-4.5-480p', prompt: $json.prompt, duration: Number($json.duration || 10), aspect_ratio: $json.aspect_ratio || '16:9', generate_audio: Boolean($json.generate_audio) }) }}",
+        "options": {
+          "timeout": 60000
+        }
+      },
+      "id": "b2c3d4e5-0004-4000-8000-000000000004",
+      "name": "POST Kling 4.5 480p Draft",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        620,
+        400
+      ]
+    },
+    {
+      "parameters": {
+        "amount": 12,
+        "unit": "seconds"
+      },
+      "id": "b2c3d4e5-0005-4000-8000-000000000005",
+      "name": "Wait 12s (480p Draft)",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        860,
+        400
+      ],
+      "webhookId": "kinolark-kling45-draft-wait-12s"
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "=https://api.kinolark.com/v1/videos/{{ $json.task_id || $json.id }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{ $env.KINOLARK_API_KEY }}"
+            },
+            {
+              "name": "User-Agent",
+              "value": "Kinolark-n8n/1.0.0"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 30000
+        }
+      },
+      "id": "b2c3d4e5-0006-4000-8000-000000000006",
+      "name": "GET Poll 480p Draft",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1080,
+        400
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": false,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "draft-done-cond",
+              "leftValue": "={{ $json.status }}",
+              "rightValue": "completed",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "b2c3d4e5-0007-4000-8000-000000000007",
+      "name": "IF 480p Draft Completed",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        1300,
+        400
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": false,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "draft-fail-cond",
+              "leftValue": "={{ $json.status }}",
+              "rightValue": "failed",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "b2c3d4e5-0008-4000-8000-000000000008",
+      "name": "IF 480p Draft Failed",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        1300,
+        620
+      ]
+    },
+    {
+      "parameters": {
+        "errorMessage": "={{ 'Kling 4.5 480p draft failed (credits auto-refunded): ' + JSON.stringify($json.error || $json) }}"
+      },
+      "id": "b2c3d4e5-0009-4000-8000-000000000009",
+      "name": "Stop on Draft Error",
+      "type": "n8n-nodes-base.stopAndError",
+      "typeVersion": 1,
+      "position": [
+        1540,
+        620
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "rec-1",
+              "name": "draft_task_id",
+              "value": "={{ $json.task_id || $json.id }}",
+              "type": "string"
+            },
+            {
+              "id": "rec-2",
+              "name": "draft_480p_video_url",
+              "value": "={{ $json.video_url }}",
+              "type": "string"
+            },
+            {
+              "id": "rec-3",
+              "name": "approve_for_1080p",
+              "value": "={{ $('Draft Shot Brief').first().json.approve_for_1080p }}",
+              "type": "boolean"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "b2c3d4e5-0010-4000-8000-000000000010",
+      "name": "Record 480p Draft Result",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1540,
+        360
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "approve-gate-cond",
+              "leftValue": "={{ $json.approve_for_1080p }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "b2c3d4e5-0011-4000-8000-000000000011",
+      "name": "IF Approved for 1080p Upgrade",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        1760,
+        360
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.kinolark.com/v1/videos",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{ $env.KINOLARK_API_KEY }}"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "User-Agent",
+              "value": "Kinolark-n8n/1.0.0"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ model: 'video-kling-4.5-1080p', draft_task_id: $json.draft_task_id }) }}",
+        "options": {
+          "timeout": 60000
+        }
+      },
+      "id": "b2c3d4e5-0012-4000-8000-000000000012",
+      "name": "POST Upgrade to Kling 4.5 1080p",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        2000,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "amount": 15,
+        "unit": "seconds"
+      },
+      "id": "b2c3d4e5-0013-4000-8000-000000000013",
+      "name": "Wait 15s (1080p Master)",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        2240,
+        300
+      ],
+      "webhookId": "kinolark-kling45-master-wait-15s"
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "=https://api.kinolark.com/v1/videos/{{ $json.task_id || $json.id }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{ $env.KINOLARK_API_KEY }}"
+            },
+            {
+              "name": "User-Agent",
+              "value": "Kinolark-n8n/1.0.0"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 30000
+        }
+      },
+      "id": "b2c3d4e5-0014-4000-8000-000000000014",
+      "name": "GET Poll 1080p Master",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        2460,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": false,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "master-done-cond",
+              "leftValue": "={{ $json.status }}",
+              "rightValue": "completed",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "b2c3d4e5-0015-4000-8000-000000000015",
+      "name": "IF 1080p Master Completed",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        2680,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": false,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "master-fail-cond",
+              "leftValue": "={{ $json.status }}",
+              "rightValue": "failed",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "b2c3d4e5-0016-4000-8000-000000000016",
+      "name": "IF 1080p Master Failed",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        2680,
+        520
+      ]
+    },
+    {
+      "parameters": {
+        "errorMessage": "={{ 'Kling 4.5 1080p upgrade failed (credits auto-refunded): ' + JSON.stringify($json.error || $json) }}"
+      },
+      "id": "b2c3d4e5-0017-4000-8000-000000000017",
+      "name": "Stop on Master Error",
+      "type": "n8n-nodes-base.stopAndError",
+      "typeVersion": 1,
+      "position": [
+        2920,
+        520
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "final-1",
+              "name": "master_task_id",
+              "value": "={{ $json.task_id || $json.id }}",
+              "type": "string"
+            },
+            {
+              "id": "final-2",
+              "name": "master_1080p_video_url",
+              "value": "={{ $json.video_url }}",
+              "type": "string"
+            },
+            {
+              "id": "final-3",
+              "name": "draft_task_id",
+              "value": "={{ $('Record 480p Draft Result').first().json.draft_task_id }}",
+              "type": "string"
+            },
+            {
+              "id": "final-4",
+              "name": "draft_480p_video_url",
+              "value": "={{ $('Record 480p Draft Result').first().json.draft_480p_video_url }}",
+              "type": "string"
+            },
+            {
+              "id": "final-5",
+              "name": "model",
+              "value": "video-kling-4.5-1080p",
+              "type": "string"
+            },
+            {
+              "id": "final-6",
+              "name": "status",
+              "value": "={{ $json.status }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "b2c3d4e5-0018-4000-8000-000000000018",
+      "name": "Final 1080p Master Output",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        2940,
+        240
+      ]
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Draft Shot Brief",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Draft Shot Brief": {
+      "main": [
+        [
+          {
+            "node": "POST Kling 4.5 480p Draft",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "POST Kling 4.5 480p Draft": {
+      "main": [
+        [
+          {
+            "node": "Wait 12s (480p Draft)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait 12s (480p Draft)": {
+      "main": [
+        [
+          {
+            "node": "GET Poll 480p Draft",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "GET Poll 480p Draft": {
+      "main": [
+        [
+          {
+            "node": "IF 480p Draft Completed",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "IF 480p Draft Completed": {
+      "main": [
+        [
+          {
+            "node": "Record 480p Draft Result",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "IF 480p Draft Failed",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "IF 480p Draft Failed": {
+      "main": [
+        [
+          {
+            "node": "Stop on Draft Error",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Wait 12s (480p Draft)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Record 480p Draft Result": {
+      "main": [
+        [
+          {
+            "node": "IF Approved for 1080p Upgrade",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "IF Approved for 1080p Upgrade": {
+      "main": [
+        [
+          {
+            "node": "POST Upgrade to Kling 4.5 1080p",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        []
+      ]
+    },
+    "POST Upgrade to Kling 4.5 1080p": {
+      "main": [
+        [
+          {
+            "node": "Wait 15s (1080p Master)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait 15s (1080p Master)": {
+      "main": [
+        [
+          {
+            "node": "GET Poll 1080p Master",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "GET Poll 1080p Master": {
+      "main": [
+        [
+          {
+            "node": "IF 1080p Master Completed",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "IF 1080p Master Completed": {
+      "main": [
+        [
+          {
+            "node": "Final 1080p Master Output",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "IF 1080p Master Failed",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "IF 1080p Master Failed": {
+      "main": [
+        [
+          {
+            "node": "Stop on Master Error",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Wait 15s (1080p Master)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": true
+  },
+  "tags": [
+    {
+      "name": "kinolark"
+    },
+    {
+      "name": "kling-4.5"
+    },
+    {
+      "name": "ai-video"
+    }
+  ]
+}

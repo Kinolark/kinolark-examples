@@ -1,0 +1,49 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-03-26/server.schema.json",
+  "name": "com.kinolark/mcp",
+  "title": "Kinolark AI Video & Image MCP Server",
+  "description": "Generate AI videos with native audio and images across 46 models (Seedance 2.6, Kling 4.5, Seedance 2.5/2.0, HappyWan, Seedream 5.5, Nano Banana Pro, GPT Image 2.6). Pay-as-you-go from $10, 30%-53% off official list rates, automatic refunds on failed tasks.",
+  "version": "1.0.0",
+  "homepage": "https://kinolark.com/mcp.html",
+  "repository": {
+    "url": "https://github.com/Kinolark/kinolark-examples",
+    "source": "github"
+  },
+  "publisher": {
+    "name": "Kinolark LLC",
+    "email": "support@kinolark.com",
+    "url": "https://kinolark.com"
+  },
+  "remotes": [
+    {
+      "transport_type": "streamable-http",
+      "url": "https://kinolark.com/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Bearer <KINOLARK_API_KEY> from https://kinolark.com/app/#keys (optional for list_models; required for generate_video, get_video, get_balance)",
+          "is_required": false,
+          "is_secret": true
+        }
+      ]
+    }
+  ],
+  "tools": [
+    {
+      "name": "list_models",
+      "description": "List available Kinolark video models with model ID, USD per-second rate, and allowed duration range."
+    },
+    {
+      "name": "generate_video",
+      "description": "Start a text-to-video or multimodal reference-to-video (@image1, @video1, @audio1) render with native audio."
+    },
+    {
+      "name": "get_video",
+      "description": "Poll video render status and retrieve finished MP4 video_url and cover_url (failed tasks auto-refund)."
+    },
+    {
+      "name": "get_balance",
+      "description": "Check remaining USD balance and reserved credits on the active Kinolark API key."
+    }
+  ]
+}

@@ -1,0 +1,307 @@
+{
+  "last_node_id": 6,
+  "last_link_id": 3,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "Note",
+      "pos": [60, 80],
+      "size": [360, 310],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "properties": {
+        "text": ""
+      },
+      "widgets_values": [
+        "ComfyUI-Kinolark v1.1.0 — Quickstart\n\n1. Get an API key (kl_...) at https://kinolark.com\n   (Google sign-in includes 1 free 12s Seedance 2.6 Flash (480p) clip).\n2. Export KINOLARK_API_KEY before starting ComfyUI, or paste your key into each node's optional api_key field.\n\nTop Group:\nNano Banana Pro 2K keyframe -> Seedance 2.6 Flash 720p I2V with synchronized native audio.\n\nBottom Group:\nKling 4.5 two-stage cost-saver pipeline: roll a fast 480p draft ($0.046/s), then upgrade its task_id directly to 1080p Master via draft_task_id."
+      ],
+      "color": "#223",
+      "bgcolor": "#335"
+    },
+    {
+      "id": 2,
+      "type": "KinolarkImageNode",
+      "title": "1A. Nano Banana Pro 2K Keyframe",
+      "pos": [460, 80],
+      "size": [420, 310],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "reference_image",
+          "type": "IMAGE",
+          "link": null,
+          "shape": 7
+        }
+      ],
+      "outputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "links": [1, 2],
+          "slot_index": 0
+        },
+        {
+          "name": "image_url",
+          "type": "STRING",
+          "links": null,
+          "slot_index": 1
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "KinolarkImageNode"
+      },
+      "widgets_values": [
+        "Cinematic wide frame of a futuristic glass observatory perched above misty alpine peaks at sunrise, golden volumetric light, ultra-detailed 35mm anamorphic film still",
+        "image-nbpro-2K",
+        "16:9",
+        "",
+        "",
+        4,
+        300
+      ]
+    },
+    {
+      "id": 3,
+      "type": "PreviewImage",
+      "title": "1B. Keyframe Preview",
+      "pos": [930, 80],
+      "size": [320, 270],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 1
+        }
+      ],
+      "outputs": [],
+      "properties": {
+        "Node name for S&R": "PreviewImage"
+      },
+      "widgets_values": []
+    },
+    {
+      "id": 4,
+      "type": "KinolarkVideoNode",
+      "title": "1C. Seedance 2.6 Flash 720p (Native Audio I2V)",
+      "pos": [1300, 80],
+      "size": [450, 430],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "first_frame",
+          "type": "IMAGE",
+          "link": 2,
+          "shape": 7
+        },
+        {
+          "name": "last_frame",
+          "type": "IMAGE",
+          "link": null,
+          "shape": 7
+        }
+      ],
+      "outputs": [
+        {
+          "name": "video_url",
+          "type": "STRING",
+          "links": null,
+          "slot_index": 0
+        },
+        {
+          "name": "local_mp4_path",
+          "type": "STRING",
+          "links": null,
+          "slot_index": 1
+        },
+        {
+          "name": "task_id",
+          "type": "STRING",
+          "links": null,
+          "slot_index": 2
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "KinolarkVideoNode"
+      },
+      "widgets_values": [
+        "Slow dolly push toward the alpine glass observatory as morning clouds drift past the mountain ridge, crisp mountain wind and subtle cinematic ambient score",
+        "video-flash-2.6-720p",
+        6,
+        "16:9",
+        true,
+        true,
+        "",
+        "",
+        "",
+        8,
+        900
+      ]
+    },
+    {
+      "id": 5,
+      "type": "KinolarkVideoNode",
+      "title": "2A. Kling 4.5 — 480p Fast Draft ($0.046/s)",
+      "pos": [460, 580],
+      "size": [450, 430],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "first_frame",
+          "type": "IMAGE",
+          "link": null,
+          "shape": 7
+        },
+        {
+          "name": "last_frame",
+          "type": "IMAGE",
+          "link": null,
+          "shape": 7
+        }
+      ],
+      "outputs": [
+        {
+          "name": "video_url",
+          "type": "STRING",
+          "links": null,
+          "slot_index": 0
+        },
+        {
+          "name": "local_mp4_path",
+          "type": "STRING",
+          "links": null,
+          "slot_index": 1
+        },
+        {
+          "name": "task_id",
+          "type": "STRING",
+          "links": [3],
+          "slot_index": 2
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "KinolarkVideoNode"
+      },
+      "widgets_values": [
+        "Handheld tracking shot following a vintage red coupe racing through rain-slicked neon city streets at midnight, puddle reflections, roaring exhaust and rain ambience",
+        "video-kling-4.5-480p",
+        6,
+        "16:9",
+        true,
+        true,
+        "",
+        "",
+        "",
+        8,
+        900
+      ]
+    },
+    {
+      "id": 6,
+      "type": "KinolarkVideoNode",
+      "title": "2B. Kling 4.5 — 1080p Master Upgrade (via draft_task_id)",
+      "pos": [1010, 580],
+      "size": [470, 430],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "first_frame",
+          "type": "IMAGE",
+          "link": null,
+          "shape": 7
+        },
+        {
+          "name": "last_frame",
+          "type": "IMAGE",
+          "link": null,
+          "shape": 7
+        },
+        {
+          "name": "draft_task_id",
+          "type": "STRING",
+          "link": 3,
+          "widget": {
+            "name": "draft_task_id"
+          },
+          "shape": 7
+        }
+      ],
+      "outputs": [
+        {
+          "name": "video_url",
+          "type": "STRING",
+          "links": null,
+          "slot_index": 0
+        },
+        {
+          "name": "local_mp4_path",
+          "type": "STRING",
+          "links": null,
+          "slot_index": 1
+        },
+        {
+          "name": "task_id",
+          "type": "STRING",
+          "links": null,
+          "slot_index": 2
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "KinolarkVideoNode"
+      },
+      "widgets_values": [
+        "",
+        "video-kling-4.5-1080p",
+        6,
+        "16:9",
+        true,
+        true,
+        "",
+        "",
+        "",
+        8,
+        900
+      ]
+    }
+  ],
+  "links": [
+    [1, 2, 0, 3, 0, "IMAGE"],
+    [2, 2, 0, 4, 0, "IMAGE"],
+    [3, 5, 2, 6, 2, "STRING"]
+  ],
+  "groups": [
+    {
+      "title": "Pipeline 1 — Nano Banana Pro 2K Keyframe -> Seedance 2.6 Flash 720p (Native Audio)",
+      "bounding": [440, 10, 1340, 520],
+      "color": "#3f789e",
+      "font_size": 24,
+      "flags": {}
+    },
+    {
+      "title": "Pipeline 2 — Kling 4.5 Two-Stage Cost Saver (480p Draft -> 1080p Master Upgrade)",
+      "bounding": [440, 510, 1070, 520],
+      "color": "#8844aa",
+      "font_size": 24,
+      "flags": {}
+    }
+  ],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 0.85,
+      "offset": [20, 40]
+    }
+  },
+  "version": 0.4
+}

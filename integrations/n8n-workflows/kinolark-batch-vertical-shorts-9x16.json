@@ -1,0 +1,402 @@
+{
+  "name": "Kinolark — Batch 9:16 Vertical AI Shorts Generator (Seedance 2.6 Flash)",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Kinolark Batch 9:16 Vertical Shorts (Seedance 2.6 Flash)\n\n1. Get an API key (`kl_...`) + **1 free 12s Seedance 2.6 Flash (480p) clip** on Google sign-in at **https://kinolark.com**\n2. Set `KINOLARK_API_KEY` in your n8n environment variables (or replace `$env.KINOLARK_API_KEY` in the two HTTP Request nodes with an n8n Header Auth credential).\n3. Click **Test workflow** (or enable **Daily Batch Schedule**) to submit 9:16 vertical short prompts with native audio, poll every 12s until `completed`, and collect MP4 URLs.",
+        "height": 220,
+        "width": 660,
+        "color": 4
+      },
+      "id": "a1b2c3d4-0001-4000-8000-000000000001",
+      "name": "Setup Instructions",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        160,
+        80
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "a1b2c3d4-0002-4000-8000-000000000002",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        180,
+        360
+      ]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "hours",
+              "hoursInterval": 24
+            }
+          ]
+        }
+      },
+      "id": "a1b2c3d4-0003-4000-8000-000000000003",
+      "name": "Daily Batch Schedule",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        180,
+        540
+      ],
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "jsCode": "// Replace this array with rows from Google Sheets, Airtable, Notion, or Postgres\nreturn [\n  {\n    json: {\n      clip_id: \"short_01\",\n      product: \"Titanium Portable Espresso Maker\",\n      model: \"video-flash-2.6-720p\",\n      aspect_ratio: \"9:16\",\n      duration: 8,\n      prompt: \"Vertical 9:16 commercial close-up of rich golden espresso pouring into a double-walled glass on a misty mountain overlook at sunrise, crisp crema, steam rising, subtle morning birdsong and espresso pour SFX\"\n    }\n  },\n  {\n    json: {\n      clip_id: \"short_02\",\n      product: \"Cyberpunk Rain Jacket\",\n      model: \"video-flash-2.6-720p\",\n      aspect_ratio: \"9:16\",\n      duration: 8,\n      prompt: \"Vertical 9:16 handheld tracking shot of a runner in a matte-black waterproof shell sprinting across a neon-lit crosswalk in heavy rain, water beading off fabric in slow motion, atmospheric rain and footsteps audio\"\n    }\n  },\n  {\n    json: {\n      clip_id: \"short_03\",\n      product: \" Botanical Cold Brew Elixir\",\n      model: \"video-flash-2.6-720p\",\n      aspect_ratio: \"9:16\",\n      duration: 8,\n      prompt: \"Vertical 9:16 studio macro shot of a frosted amber glass bottle landing onto crushed ice with citrus mist bursting in slow motion, warm rim lighting, crisp ice crackle and sparkling fizz sound\"\n    }\n  }\n];"
+      },
+      "id": "a1b2c3d4-0004-4000-8000-000000000004",
+      "name": "Sample Product & Script Rows",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        420,
+        440
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.kinolark.com/v1/videos",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{ $env.KINOLARK_API_KEY }}"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "User-Agent",
+              "value": "Kinolark-n8n/1.0.0"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ model: $json.model || 'video-flash-2.6-720p', prompt: $json.prompt, duration: Number($json.duration || 8), aspect_ratio: $json.aspect_ratio || '9:16', generate_audio: true }) }}",
+        "options": {
+          "timeout": 60000
+        }
+      },
+      "id": "a1b2c3d4-0005-4000-8000-000000000005",
+      "name": "POST Create 9:16 Video",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        680,
+        440
+      ]
+    },
+    {
+      "parameters": {
+        "amount": 12,
+        "unit": "seconds"
+      },
+      "id": "a1b2c3d4-0006-4000-8000-000000000006",
+      "name": "Wait 12s",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        920,
+        440
+      ],
+      "webhookId": "kinolark-batch-shorts-wait-12s"
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "=https://api.kinolark.com/v1/videos/{{ $json.task_id || $json.id }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{ $env.KINOLARK_API_KEY }}"
+            },
+            {
+              "name": "User-Agent",
+              "value": "Kinolark-n8n/1.0.0"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 30000
+        }
+      },
+      "id": "a1b2c3d4-0007-4000-8000-000000000007",
+      "name": "GET Poll Video Status",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1160,
+        440
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": false,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "cond-completed-01",
+              "leftValue": "={{ $json.status }}",
+              "rightValue": "completed",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "a1b2c3d4-0008-4000-8000-000000000008",
+      "name": "IF Status Completed",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        1400,
+        440
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": false,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "cond-failed-01",
+              "leftValue": "={{ $json.status }}",
+              "rightValue": "failed",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "a1b2c3d4-0009-4000-8000-000000000009",
+      "name": "IF Status Failed",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        1400,
+        660
+      ]
+    },
+    {
+      "parameters": {
+        "errorMessage": "={{ 'Kinolark video task ' + ($json.task_id || '') + ' failed (credits auto-refunded): ' + JSON.stringify($json.error || $json) }}"
+      },
+      "id": "a1b2c3d4-0010-4000-8000-000000000010",
+      "name": "Stop on Task Error",
+      "type": "n8n-nodes-base.stopAndError",
+      "typeVersion": 1,
+      "position": [
+        1660,
+        660
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "out-field-1",
+              "name": "task_id",
+              "value": "={{ $json.task_id || $json.id }}",
+              "type": "string"
+            },
+            {
+              "id": "out-field-2",
+              "name": "status",
+              "value": "={{ $json.status }}",
+              "type": "string"
+            },
+            {
+              "id": "out-field-3",
+              "name": "model",
+              "value": "={{ $json.model || 'video-flash-2.6-720p' }}",
+              "type": "string"
+            },
+            {
+              "id": "out-field-4",
+              "name": "aspect_ratio",
+              "value": "9:16",
+              "type": "string"
+            },
+            {
+              "id": "out-field-5",
+              "name": "video_url",
+              "value": "={{ $json.video_url }}",
+              "type": "string"
+            },
+            {
+              "id": "out-field-6",
+              "name": "completed_at",
+              "value": "={{ $now.toISO() }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "a1b2c3d4-0011-4000-8000-000000000011",
+      "name": "Final Output Table",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1680,
+        360
+      ]
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Sample Product & Script Rows",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Daily Batch Schedule": {
+      "main": [
+        [
+          {
+            "node": "Sample Product & Script Rows",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Sample Product & Script Rows": {
+      "main": [
+        [
+          {
+            "node": "POST Create 9:16 Video",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "POST Create 9:16 Video": {
+      "main": [
+        [
+          {
+            "node": "Wait 12s",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait 12s": {
+      "main": [
+        [
+          {
+            "node": "GET Poll Video Status",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "GET Poll Video Status": {
+      "main": [
+        [
+          {
+            "node": "IF Status Completed",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "IF Status Completed": {
+      "main": [
+        [
+          {
+            "node": "Final Output Table",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "IF Status Failed",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "IF Status Failed": {
+      "main": [
+        [
+          {
+            "node": "Stop on Task Error",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Wait 12s",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": true
+  },
+  "tags": [
+    {
+      "name": "kinolark"
+    },
+    {
+      "name": "ai-video"
+    },
+    {
+      "name": "shorts"
+    }
+  ]
+}

@@ -1,0 +1,185 @@
+identity:
+  name: kinolark_image_generate
+  author: kinolark
+  label:
+    en_US: Kinolark Image Generate (Nano Banana Pro / GPT Image 2.6 / Seedream 5.5)
+    zh_Hans: Kinolark 图像生成（Nano Banana Pro / GPT Image 2.6 / Seedream 5.5）
+description:
+  human:
+    en_US: Generate 1K–4K commercial images via Kinolark (/v1/images/generations) using Nano Banana Pro / 3.0 / 2.1, GPT Image 2.6 / 2.5, and Seedream 5.5, with optional multi-image reference consistency.
+    zh_Hans: 通过 Kinolark (/v1/images/generations) 调用 Nano Banana Pro / 3.0 / 2.1、GPT Image 2.6 / 2.5 与 Seedream 5.5 生成 1K–4K 商业级高清图像，支持多参考图一致性控制。
+  llm: Generate high-resolution 1K-4K images using Kinolark's 18 image endpoints (Nano Banana Pro/3.0/2.1, GPT Image 2.6/2.5, Seedream 5.5). Provide a prompt, model ID, aspect_ratio, and optional comma-separated reference_image_urls. Returns the generated image and image_url.
+parameters:
+  - name: model
+    type: select
+    required: false
+    default: image-nbpro-2K
+    form: llm
+    label:
+      en_US: Image Model
+      zh_Hans: 图像模型
+    human_description:
+      en_US: Select one of Kinolark's 18 production image endpoints (1K to 4K resolution).
+      zh_Hans: 选择 Kinolark 18 款生产级图像模型端点之一（1K 至 4K 分辨率）。
+    llm_description: Image model endpoint ID. Use image-nbpro-2K for flagship quality, image-2.6-2K for GPT Image 2.6 typography/layout precision, or image-seedream55-2K for ultra-low-cost $0.015+ high-volume generation.
+    options:
+      - value: image-nbpro-2K
+        label:
+          en_US: Nano Banana Pro 2K
+          zh_Hans: Nano Banana Pro 2K
+      - value: image-nbpro-1K
+        label:
+          en_US: Nano Banana Pro 1K ($0.094/img)
+          zh_Hans: Nano Banana Pro 1K（$0.094/张）
+      - value: image-nbpro-4K
+        label:
+          en_US: Nano Banana Pro 4K
+          zh_Hans: Nano Banana Pro 4K
+      - value: image-2.6-2K
+        label:
+          en_US: GPT Image 2.6 2K
+          zh_Hans: GPT Image 2.6 2K
+      - value: image-2.6-1K
+        label:
+          en_US: GPT Image 2.6 1K ($0.081/img)
+          zh_Hans: GPT Image 2.6 1K（$0.081/张）
+      - value: image-2.6-4K
+        label:
+          en_US: GPT Image 2.6 4K
+          zh_Hans: GPT Image 2.6 4K
+      - value: image-2.5-2K
+        label:
+          en_US: GPT Image 2.5 2K
+          zh_Hans: GPT Image 2.5 2K
+      - value: image-2.5-1K
+        label:
+          en_US: GPT Image 2.5 1K ($0.036/img)
+          zh_Hans: GPT Image 2.5 1K（$0.036/张）
+      - value: image-2.5-4K
+        label:
+          en_US: GPT Image 2.5 4K
+          zh_Hans: GPT Image 2.5 4K
+      - value: image-nb3-2K
+        label:
+          en_US: Nano Banana 3.0 2K
+          zh_Hans: Nano Banana 3.0 2K
+      - value: image-nb3-1K
+        label:
+          en_US: Nano Banana 3.0 1K
+          zh_Hans: Nano Banana 3.0 1K
+      - value: image-nb3-4K
+        label:
+          en_US: Nano Banana 3.0 4K
+          zh_Hans: Nano Banana 3.0 4K
+      - value: image-nb21-2K
+        label:
+          en_US: Nano Banana 2.1 2K
+          zh_Hans: Nano Banana 2.1 2K
+      - value: image-nb21-1K
+        label:
+          en_US: Nano Banana 2.1 1K ($0.028/img)
+          zh_Hans: Nano Banana 2.1 1K（$0.028/张）
+      - value: image-nb21-4K
+        label:
+          en_US: Nano Banana 2.1 4K
+          zh_Hans: Nano Banana 2.1 4K
+      - value: image-seedream55-2K
+        label:
+          en_US: Seedream 5.5 2K
+          zh_Hans: Seedream 5.5 2K
+      - value: image-seedream55-1.5K
+        label:
+          en_US: Seedream 5.5 1.5K ($0.015/img)
+          zh_Hans: Seedream 5.5 1.5K（$0.015/张）
+      - value: image-seedream55-3K
+        label:
+          en_US: Seedream 5.5 3K
+          zh_Hans: Seedream 5.5 3K
+
+  - name: prompt
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: Prompt
+      zh_Hans: 图像提示词
+    human_description:
+      en_US: Detailed visual prompt describing composition, subject, lighting, typography, and style.
+      zh_Hans: 描述构图、主体、布光、文字排版与视觉风格的图像提示词。
+    llm_description: Detailed visual prompt for image generation.
+
+  - name: aspect_ratio
+    type: select
+    required: false
+    default: "1:1"
+    form: llm
+    label:
+      en_US: Aspect Ratio
+      zh_Hans: 画面比例
+    human_description:
+      en_US: Output image aspect ratio (1:1, 16:9, 9:16, 4:3, 3:4, 3:2, 2:3, 21:9).
+      zh_Hans: 输出图像宽高比（1:1、16:9、9:16、4:3、3:4、3:2、2:3、21:9）。
+    llm_description: Output image aspect ratio. Choose from 1:1, 16:9, 9:16, 4:3, 3:4, 3:2, 2:3, or 21:9.
+    options:
+      - value: "1:1"
+        label:
+          en_US: "1:1 (Square)"
+          zh_Hans: "1:1（方形）"
+      - value: "16:9"
+        label:
+          en_US: "16:9 (Landscape)"
+          zh_Hans: "16:9（横版）"
+      - value: "9:16"
+        label:
+          en_US: "9:16 (Vertical)"
+          zh_Hans: "9:16（竖版）"
+      - value: "4:3"
+        label:
+          en_US: "4:3"
+          zh_Hans: "4:3"
+      - value: "3:4"
+        label:
+          en_US: "3:4"
+          zh_Hans: "3:4"
+      - value: "3:2"
+        label:
+          en_US: "3:2"
+          zh_Hans: "3:2"
+      - value: "2:3"
+        label:
+          en_US: "2:3"
+          zh_Hans: "2:3"
+      - value: "21:9"
+        label:
+          en_US: "21:9 (Ultrawide)"
+          zh_Hans: "21:9（超宽画幅）"
+
+  - name: reference_image_urls
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: Reference Image URLs (Optional)
+      zh_Hans: 参考图 URL 列表（可选）
+    human_description:
+      en_US: Optional comma- or newline-separated image URLs (up to 10–16 references) passed as extra_images for character, product, or style consistency.
+      zh_Hans: 可选的多参考图 URL（用逗号或换行分隔，支持最多 10–16 张），自动写入 extra_images 保持人物、商品或画风一致。
+    llm_description: Optional comma-separated HTTPS image URLs for multi-image reference consistency.
+
+  - name: timeout_seconds
+    type: number
+    required: false
+    default: 300
+    min: 30
+    max: 600
+    form: form
+    label:
+      en_US: Timeout (Seconds)
+      zh_Hans: 超时时间（秒）
+    human_description:
+      en_US: Maximum wait time in seconds for async 4K image rendering (30–600s).
+      zh_Hans: 异步高分辨率图像生成的最长等待秒数（30–600 秒）。
+    llm_description: Maximum wait time in seconds (30 to 600, default 300).
+extra:
+  python:
+    source: tools/kinolark_image_generate.py

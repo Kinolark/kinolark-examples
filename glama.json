@@ -1,0 +1,8 @@
+{
+  "$schema": "https://glama.ai/mcp/schemas/server.json",
+  "maintainers": [
+    "Kinolark"
+  ],
+  "name": "kinolark",
+  "description": "Official Kinolark MCP server for generating AI videos with native audio (Seedance 2.6, Kling 4.5 with 480p-to-1080p draft upgrade, Seedance 2.5/2.0, HappyWan Prime) and images (Seedream 5.5, Nano Banana Pro/3.0, GPT Image 2.6) at 30%-53% off official list prices."
+}

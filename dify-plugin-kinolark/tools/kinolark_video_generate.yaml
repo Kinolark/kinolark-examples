@@ -1,0 +1,270 @@
+identity:
+  name: kinolark_video_generate
+  author: kinolark
+  label:
+    en_US: Kinolark Video Generate (Seedance 2.6 / Kling 4.5 / HappyWan)
+    zh_Hans: Kinolark 视频生成（Seedance 2.6 / Kling 4.5 / HappyWan）
+description:
+  human:
+    en_US: Generate up to 45-second AI videos with synchronized native audio via Kinolark (/v1/videos) using Seedance 2.6/2.5/2.0, Kling 4.5, and HappyWan. Supports text-to-video, image-to-video (first/last keyframes), and automatic polling for video_url.
+    zh_Hans: 通过 Kinolark (/v1/videos) 调用 Seedance 2.6/2.5/2.0、Kling 4.5 与 HappyWan 生成最长 45 秒原生音画同步 AI 视频。支持文生视频、首尾帧图生视频，并自动轮询返回最终 video_url。
+  llm: Generate an AI video using Kinolark's 28 video endpoints (Seedance 2.6/2.5/2.0, Kling 4.5, HappyWan). Provide a vivid visual and audio prompt, model ID, duration (4-45s), aspect_ratio, and optional first_frame_url for image-to-video. Returns video_url and task_id.
+parameters:
+  - name: model
+    type: select
+    required: false
+    default: video-flash-2.6-720p
+    form: llm
+    label:
+      en_US: Video Model
+      zh_Hans: 视频模型
+    human_description:
+      en_US: Select one of Kinolark's 28 production video models (Seedance 2.6/2.5/2.0, Kling 4.5, HappyWan).
+      zh_Hans: 选择 Kinolark 28 款生产级视频模型之一（Seedance 2.6/2.5/2.0、Kling 4.5、HappyWan）。
+    llm_description: Video model endpoint ID. Use video-flash-2.6-720p for fast native-audio video, video-pro-2.6-1080p for cinema quality, video-kling-4.5-480p for fast low-cost drafts (upgradeable to 1080p via kinolark_kling_draft_upgrade), or video-happywan-prime-720p for up to 45s clips.
+    options:
+      - value: video-flash-2.6-720p
+        label:
+          en_US: Seedance 2.6 Flash 720p (Native Audio)
+          zh_Hans: Seedance 2.6 Flash 720p（原生音频）
+      - value: video-flash-2.6-480p
+        label:
+          en_US: Seedance 2.6 Flash 480p (Native Audio, $0.034/s)
+          zh_Hans: Seedance 2.6 Flash 480p（原生音频，$0.034/秒）
+      - value: video-flash-2.6-1080p
+        label:
+          en_US: Seedance 2.6 Flash 1080p (Native Audio)
+          zh_Hans: Seedance 2.6 Flash 1080p（原生音频）
+      - value: video-pro-2.6-720p
+        label:
+          en_US: Seedance 2.6 Pro 720p (Native Audio)
+          zh_Hans: Seedance 2.6 Pro 720p（原生音频）
+      - value: video-pro-2.6-1080p
+        label:
+          en_US: Seedance 2.6 Pro 1080p (Native Audio)
+          zh_Hans: Seedance 2.6 Pro 1080p（原生音频）
+      - value: video-pro-2.6-4k
+        label:
+          en_US: Seedance 2.6 Pro 4K (Native Audio)
+          zh_Hans: Seedance 2.6 Pro 4K（原生音频）
+      - value: video-kling-4.5-480p
+        label:
+          en_US: Kling 4.5 480p Draft ($0.046/s, Upgradeable to 1080p)
+          zh_Hans: Kling 4.5 480p 草稿（$0.046/秒，可直升 1080p 母片）
+      - value: video-kling-4.5-1080p
+        label:
+          en_US: Kling 4.5 1080p Master (Up to 45s, Native Audio)
+          zh_Hans: Kling 4.5 1080p 母片（最长 45 秒，原生音频）
+      - value: video-pro-2.5-720p
+        label:
+          en_US: Seedance 2.5 Pro 720p (Native Audio)
+          zh_Hans: Seedance 2.5 Pro 720p（原生音频）
+      - value: video-pro-2.5-1080p
+        label:
+          en_US: Seedance 2.5 Pro 1080p (Native Audio)
+          zh_Hans: Seedance 2.5 Pro 1080p（原生音频）
+      - value: video-pro-2.5-480p
+        label:
+          en_US: Seedance 2.5 Pro 480p (Native Audio)
+          zh_Hans: Seedance 2.5 Pro 480p（原生音频）
+      - value: video-pro-2.5-4k
+        label:
+          en_US: Seedance 2.5 Pro 4K (Native Audio)
+          zh_Hans: Seedance 2.5 Pro 4K（原生音频）
+      - value: video-flash-2.5-720p
+        label:
+          en_US: Seedance 2.5 Flash 720p (Native Audio)
+          zh_Hans: Seedance 2.5 Flash 720p（原生音频）
+      - value: video-flash-2.5-480p
+        label:
+          en_US: Seedance 2.5 Flash 480p (Native Audio)
+          zh_Hans: Seedance 2.5 Flash 480p（原生音频）
+      - value: video-pro-720p
+        label:
+          en_US: Seedance 2.0 Pro 720p
+          zh_Hans: Seedance 2.0 Pro 720p
+      - value: video-pro-1080p
+        label:
+          en_US: Seedance 2.0 Pro 1080p
+          zh_Hans: Seedance 2.0 Pro 1080p
+      - value: video-pro-4k
+        label:
+          en_US: Seedance 2.0 Pro 4K
+          zh_Hans: Seedance 2.0 Pro 4K
+      - value: video-pro-480p
+        label:
+          en_US: Seedance 2.0 Pro 480p
+          zh_Hans: Seedance 2.0 Pro 480p
+      - value: video-fast-720p
+        label:
+          en_US: Seedance 2.0 Fast 720p
+          zh_Hans: Seedance 2.0 Fast 720p
+      - value: video-fast-480p
+        label:
+          en_US: Seedance 2.0 Fast 480p
+          zh_Hans: Seedance 2.0 Fast 480p
+      - value: video-mini-720p
+        label:
+          en_US: Seedance 2.0 Mini 720p
+          zh_Hans: Seedance 2.0 Mini 720p
+      - value: video-mini-480p
+        label:
+          en_US: Seedance 2.0 Mini 480p ($0.025/s)
+          zh_Hans: Seedance 2.0 Mini 480p（$0.025/秒）
+      - value: video-happywan-prime-720p
+        label:
+          en_US: HappyWan Prime 720p (Up to 45s)
+          zh_Hans: HappyWan Prime 720p（最长 45 秒）
+      - value: video-happywan-prime-1080p
+        label:
+          en_US: HappyWan Prime 1080p (Up to 45s)
+          zh_Hans: HappyWan Prime 1080p（最长 45 秒）
+      - value: video-happywan-prime-480p
+        label:
+          en_US: HappyWan Prime 480p (Up to 45s)
+          zh_Hans: HappyWan Prime 480p（最长 45 秒）
+      - value: video-happywan-720p
+        label:
+          en_US: HappyWan 720p (Up to 45s)
+          zh_Hans: HappyWan 720p（最长 45 秒）
+      - value: video-happywan-1080p
+        label:
+          en_US: HappyWan 1080p (Up to 45s)
+          zh_Hans: HappyWan 1080p（最长 45 秒）
+      - value: video-happywan-480p
+        label:
+          en_US: HappyWan 480p (Up to 45s, $0.034/s)
+          zh_Hans: HappyWan 480p（最长 45 秒，$0.034/秒）
+
+  - name: prompt
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: Prompt
+      zh_Hans: 视频提示词
+    human_description:
+      en_US: Detailed scene, camera motion, lighting, and sound/dialogue prompt for video generation.
+      zh_Hans: 描述画面场景、镜头运动、光影风格以及音效/对白的视频生成提示词。
+    llm_description: Detailed visual and audio prompt describing subject, camera movement, lighting, and ambient sound or speech.
+
+  - name: duration
+    type: number
+    required: false
+    default: 6
+    min: 4
+    max: 45
+    form: llm
+    label:
+      en_US: Duration (Seconds)
+      zh_Hans: 视频时长（秒）
+    human_description:
+      en_US: Video duration in seconds (Seedance 2.6/2.5 up to 30s; Kling 4.5 & HappyWan up to 45s; Seedance 2.0 up to 15s).
+      zh_Hans: 视频时长，单位秒（Seedance 2.6/2.5 最长 30 秒；Kling 4.5 与 HappyWan 最长 45 秒；Seedance 2.0 最长 15 秒）。
+    llm_description: Video duration in seconds (integer between 4 and 45, default 6).
+
+  - name: aspect_ratio
+    type: select
+    required: false
+    default: "16:9"
+    form: llm
+    label:
+      en_US: Aspect Ratio
+      zh_Hans: 画面比例
+    human_description:
+      en_US: Output video aspect ratio (e.g. 16:9 landscape, 9:16 vertical shorts, 1:1 square).
+      zh_Hans: 输出视频画面比例（例如 16:9 横屏、9:16 竖屏短视频、1:1 方形）。
+    llm_description: Output aspect ratio. Choose from 16:9, 9:16, 1:1, 4:3, 3:4, or 21:9.
+    options:
+      - value: "16:9"
+        label:
+          en_US: "16:9 (Landscape)"
+          zh_Hans: "16:9（横屏）"
+      - value: "9:16"
+        label:
+          en_US: "9:16 (Vertical Shorts / Reels)"
+          zh_Hans: "9:16（竖屏短视频）"
+      - value: "1:1"
+        label:
+          en_US: "1:1 (Square)"
+          zh_Hans: "1:1（方形）"
+      - value: "4:3"
+        label:
+          en_US: "4:3"
+          zh_Hans: "4:3"
+      - value: "3:4"
+        label:
+          en_US: "3:4"
+          zh_Hans: "3:4"
+      - value: "21:9"
+        label:
+          en_US: "21:9 (Ultrawide Cinema)"
+          zh_Hans: "21:9（电影宽银幕）"
+
+  - name: first_frame_url
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: First Frame Image URL (Optional)
+      zh_Hans: 首帧图片 URL（可选）
+    human_description:
+      en_US: Optional HTTPS URL or data:image/...;base64 URI used as the opening keyframe for image-to-video generation.
+      zh_Hans: 可选的首帧图片 HTTPS URL 或 data:image/...;base64 URI，用于图生视频（Image-to-Video）。
+    llm_description: Optional HTTPS image URL or base64 data URI to use as the starting keyframe for image-to-video generation.
+
+  - name: last_frame_url
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: Last Frame Image URL (Optional)
+      zh_Hans: 尾帧图片 URL（可选）
+    human_description:
+      en_US: Optional HTTPS URL or data URI used as the ending keyframe for start-to-end transitions.
+      zh_Hans: 可选的尾帧图片 HTTPS URL 或 data URI，用于首尾帧过渡控制。
+    llm_description: Optional HTTPS image URL or base64 data URI to use as the ending keyframe.
+
+  - name: generate_audio
+    type: boolean
+    required: false
+    default: true
+    form: llm
+    label:
+      en_US: Generate Native Audio
+      zh_Hans: 生成原生同步音频
+    human_description:
+      en_US: Enable synchronized native audio generation (supported on Seedance 2.6, Seedance 2.5, and Kling 4.5).
+      zh_Hans: 开启原生音画同步生成（支持 Seedance 2.6、Seedance 2.5 与 Kling 4.5）。
+    llm_description: Whether to generate synchronized native audio alongside the video (true by default).
+
+  - name: wait_for_completion
+    type: boolean
+    required: false
+    default: true
+    form: form
+    label:
+      en_US: Wait for Completion
+      zh_Hans: 等待生成完成并返回视频链接
+    human_description:
+      en_US: When enabled (default), polls /v1/videos/{task_id} until finished and returns video_url. Disable to return task_id immediately for async workflows.
+      zh_Hans: 开启时（默认）自动轮询 /v1/videos/{task_id} 直至生成完成并返回 video_url；关闭则立即返回 task_id 供异步轮询使用。
+    llm_description: If true, wait and poll until the video finishes rendering and return video_url.
+
+  - name: timeout_seconds
+    type: number
+    required: false
+    default: 600
+    min: 60
+    max: 880
+    form: form
+    label:
+      en_US: Polling Timeout (Seconds)
+      zh_Hans: 轮询超时时间（秒）
+    human_description:
+      en_US: Maximum seconds to wait when Wait for Completion is enabled (60–880s).
+      zh_Hans: 开启等待完成时的最长轮询等待秒数（60–880 秒）。
+    llm_description: Maximum polling timeout in seconds (60 to 880, default 600).
+extra:
+  python:
+    source: tools/kinolark_video_generate.py

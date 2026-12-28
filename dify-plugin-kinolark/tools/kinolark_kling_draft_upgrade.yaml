@@ -1,0 +1,54 @@
+identity:
+  name: kinolark_kling_draft_upgrade
+  author: kinolark
+  label:
+    en_US: Kinolark Kling 4.5 Draft to 1080p Upgrade
+    zh_Hans: Kinolark Kling 4.5 草稿直升 1080p 母片
+description:
+  human:
+    en_US: Upgrade a completed video-kling-4.5-480p draft task directly to a crisp 1080p Master (video-kling-4.5-1080p) via draft_task_id — preserving exact motion and cutting exploration costs by up to 73%.
+    zh_Hans: 通过 draft_task_id 将已完成的 video-kling-4.5-480p 草稿任务直接升级为 1080p 高清母片（video-kling-4.5-1080p），完整保留原镜头动态，最高节省 73% 试错成本。
+  llm: Upgrade an approved Kling 4.5 480p draft video (completed with model video-kling-4.5-480p) directly to 1080p master quality (video-kling-4.5-1080p) by passing its draft_task_id. Returns the upgraded 1080p video_url and new master task_id.
+parameters:
+  - name: draft_task_id
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: Completed 480p Draft Task ID
+      zh_Hans: 已完成的 480p 草稿 Task ID
+    human_description:
+      en_US: The task_id returned by a completed video-kling-4.5-480p generation task.
+      zh_Hans: 由已完成的 video-kling-4.5-480p 视频生成任务返回的 task_id。
+    llm_description: The task_id of a completed video-kling-4.5-480p draft video to upgrade to 1080p master.
+
+  - name: wait_for_completion
+    type: boolean
+    required: false
+    default: true
+    form: form
+    label:
+      en_US: Wait for Completion
+      zh_Hans: 等待升级完成并返回 1080p 视频链接
+    human_description:
+      en_US: When enabled (default), polls /v1/videos/{task_id} until the 1080p master finishes and returns video_url.
+      zh_Hans: 开启时（默认）自动轮询 /v1/videos/{task_id} 直至 1080p 母片渲染完成并返回 video_url。
+    llm_description: If true, wait until the 1080p master upgrade completes and return video_url.
+
+  - name: timeout_seconds
+    type: number
+    required: false
+    default: 600
+    min: 60
+    max: 880
+    form: form
+    label:
+      en_US: Polling Timeout (Seconds)
+      zh_Hans: 轮询超时时间（秒）
+    human_description:
+      en_US: Maximum seconds to wait when Wait for Completion is enabled (60–880s).
+      zh_Hans: 开启等待完成时的最长轮询等待秒数（60–880 秒）。
+    llm_description: Maximum polling timeout in seconds (60 to 880, default 600).
+extra:
+  python:
+    source: tools/kinolark_kling_draft_upgrade.py

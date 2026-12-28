@@ -1,0 +1,20 @@
+[project]
+name = "comfyui-kinolark"
+description = "46 AI Video & Image Generation APIs for ComfyUI: Seedance 2.6/2.5/2.0 (native audio), Kling 4.5 (480p draft to 1080p master), HappyWan, GPT Image 2.6, Nano Banana Pro, Seedream 5.5 — 30% off official list prices."
+version = "1.1.0"
+license = { file = "LICENSE" }
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = [
+    "requests>=2.28.0",
+]
+
+[project.urls]
+Repository = "https://github.com/Kinolark/ComfyUI-Kinolark"
+Documentation = "https://kinolark.com/docs.html"
+Homepage = "https://kinolark.com"
+
+[tool.comfy]
+PublisherId = "kinolark"
+DisplayName = "ComfyUI-Kinolark (Seedance 2.6, Kling 4.5, Nano Banana)"
+Icon = "https://kinolark.com/assets/img/apple-touch-icon.png"

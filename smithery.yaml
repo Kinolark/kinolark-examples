@@ -1,0 +1,13 @@
+# Smithery.ai MCP configuration for Kinolark
+runtime: "container"
+startCommand:
+  type: "http"
+  configSchema:
+    type: "object"
+    properties:
+      kinolarkApiKey:
+        type: "string"
+        title: "Kinolark API Key"
+        description: "Self-serve API key from https://kinolark.com/app/#keys (1 free 12s Seedance 2.6 Flash (480p) video on Google sign-in; pay-as-you-go from $10)."
+    required:
+      - "kinolarkApiKey"

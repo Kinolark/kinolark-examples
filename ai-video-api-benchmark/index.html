@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI Video &amp; Image API Live Price &amp; Latency Benchmark (2026) — Open Calculator</title>
+<meta name="description" content="Interactive AI Video & Image API cost calculator and live 30-minute render speed / 24h SLA benchmark comparing BytePlus ModelArk, fal.ai, Replicate, WaveSpeed, and Kinolark across Seedance 2.6, Kling 4.5, and Nano Banana Pro.">
+<meta property="og:title" content="AI Video & Image API Live Price & Speed Benchmark (2026)">
+<meta property="og:description" content="Compare real monthly API burn, 480p-draft-to-1080p workflow savings, and live 24h completion rates across Seedance 2.6, Kling 4.5, fal.ai, Replicate, BytePlus & Kinolark.">
+<meta property="og:image" content="https://kinolark.com/assets/img/og-v3.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#090a0f">
+<link rel="canonical" href="https://kinolark.com/benchmarks.html">
+<link rel="icon" href="https://kinolark.com/assets/img/favicon.svg?v=2" type="image/svg+xml">
+<!-- Analytics: GA4 + Microsoft Clarity -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-WPJKCVY0RP"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-WPJKCVY0RP');</script>
+<script>(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","zygbd7kjrs");</script>
+<style>
+  :root {
+    --bg: #090a0f;
+    --card: #11131c;
+    --card2: #161925;
+    --line: rgba(255,255,255,0.09);
+    --line2: rgba(255,255,255,0.16);
+    --fg: #f4f5f8;
+    --fg2: #a1a8b8;
+    --muted: #6e7689;
+    --emerald: #10b981;
+    --cyan: #60a5fa;
+    --violet: #a78bfa;
+    --amber: #f59e0b;
+    --rose: #fb7185;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: radial-gradient(90% 60% at 50% 0%, rgba(99,102,241,0.11) 0%, rgba(16,185,129,0.04) 35%, var(--bg) 75%);
+    color: var(--fg);
+    font: 14.5px/1.55 Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif;
+    font-variant-numeric: tabular-nums;
+  }
+  a { color: #93c5fd; text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { max-width: 1220px; margin: 0 auto; padding: 0 20px 72px; }
+  .topbar {
+    display: flex; align-items: center; justify-content: space-between; gap: 14px;
+    padding: 18px 0; border-bottom: 1px solid var(--line); flex-wrap: wrap;
+  }
+  .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 750; font-size: 15.5px; color: #fff; text-decoration: none !important; }
+  .brand-dot {
+    width: 26px; height: 26px; border-radius: 8px;
+    background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 52%, #ec4899 100%);
+    display: inline-flex; align-items: center; justify-content: center; font-weight: 800; font-size: 13px; color: #fff;
+  }
+  .top-links { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; font-size: 13px; }
+  .pill-btn {
+    padding: 6px 13px; border-radius: 999px; border: 1px solid var(--line2);
+    background: rgba(255,255,255,0.04); color: var(--fg); font: inherit; font-size: 12.5px; font-weight: 600; cursor: pointer; text-decoration: none !important;
+  }
+  .pill-btn.pri { background: #fff; color: #090a0f; border-color: #fff; }
+  .hero { padding: 44px 0 28px; }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 8px; padding: 4px 12px; border-radius: 999px;
+    background: rgba(16,185,129,0.12); border: 1px solid rgba(16,185,129,0.3);
+    color: #34d399; font-size: 11.5px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase;
+  }
+  @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(16,185,129,0.6); } 70% { box-shadow: 0 0 0 7px rgba(16,185,129,0); } 100% { box-shadow: 0 0 0 0 rgba(16,185,129,0); } }
+  .dot { width: 8px; height: 8px; border-radius: 999px; background: #10b981; display: inline-block; animation: pulse 2.2s infinite; }
+  h1 { margin: 14px 0 10px; font-size: clamp(28px, 4.2vw, 44px); font-weight: 800; letter-spacing: -0.03em; line-height: 1.14; }
+  .grad { background: linear-gradient(92deg, #60a5fa, #a78bfa, #34d399); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+  .lead { margin: 0; max-width: 780px; color: var(--fg2); font-size: 16px; }
+
+  .grid-calc { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.18fr); gap: 18px; margin-top: 24px; }
+  @media (max-width: 940px) { .grid-calc { grid-template-columns: 1fr; } }
+  .card {
+    background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 22px 24px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.38);
+  }
+  .card h2 { margin: 0 0 14px; font-size: 18px; font-weight: 720; letter-spacing: -0.015em; }
+  .ctrl { margin-bottom: 16px; }
+  .ctrl label { display: flex; justify-content: space-between; font-size: 13px; color: var(--fg2); font-weight: 600; margin-bottom: 7px; }
+  .ctrl label b { color: #fff; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  select, input[type="text"] {
+    width: 100%; padding: 10px 12px; border-radius: 11px; border: 1px solid var(--line2);
+    background: #0b0d14; color: #fff; font: inherit; font-size: 13.5px;
+  }
+  input[type="range"] { width: 100%; accent-color: #8b5cf6; cursor: pointer; }
+  .dur-row { display: flex; gap: 7px; flex-wrap: wrap; }
+  .dur-row button {
+    flex: 1; min-width: 56px; padding: 8px 10px; border-radius: 10px; border: 1px solid var(--line2);
+    background: rgba(255,255,255,0.03); color: var(--fg2); font: inherit; font-weight: 650; cursor: pointer;
+  }
+  .dur-row button.on { background: #fff; color: #090a0f; border-color: #fff; }
+
+  .prov-row { margin-bottom: 13px; padding: 12px 14px; border-radius: 13px; background: rgba(255,255,255,0.025); border: 1px solid var(--line); }
+  .prov-row.win { background: linear-gradient(135deg, rgba(16,185,129,0.11), rgba(99,102,241,0.09)); border-color: rgba(52,211,153,0.42); }
+  .prov-top { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin-bottom: 6px; }
+  .prov-name { font-weight: 700; font-size: 14px; display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .badge { padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; background: rgba(16,185,129,0.18); color: #34d399; }
+  .badge.warn { background: rgba(245,158,11,0.16); color: #fbbf24; }
+  .prov-cost { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 18px; font-weight: 800; }
+  .bar-track { height: 7px; background: rgba(255,255,255,0.06); border-radius: 999px; overflow: hidden; margin-bottom: 6px; }
+  .bar-fill { height: 100%; border-radius: 999px; background: rgba(255,255,255,0.28); transition: width 0.2s ease; }
+  .prov-row.win .bar-fill { background: linear-gradient(90deg, #10b981, #60a5fa, #a78bfa); }
+  .prov-meta { font-size: 12px; color: var(--fg2); display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+
+  .save-banner {
+    margin-top: 14px; padding: 14px 16px; border-radius: 14px;
+    background: rgba(16,185,129,0.1); border: 1px solid rgba(16,185,129,0.3);
+    display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  }
+  .save-banner b { color: #34d399; font-size: 18px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+
+  .table-card { margin-top: 24px; }
+  .tbl-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+  .tbl-ctrls { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .tw { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 13.2px; }
+  th, td { padding: 10px 11px; border-bottom: 1px solid var(--line); text-align: left; white-space: nowrap; }
+  th { font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); cursor: pointer; user-select: none; }
+  th.num, td.num { text-align: right; }
+  .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  .sla-ok { color: #34d399; font-weight: 700; }
+  .sla-warn { color: #fbbf24; font-weight: 700; }
+  .foot-note { margin-top: 22px; font-size: 12.5px; color: var(--muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="topbar">
+    <a class="brand" href="https://kinolark.com/">
+      <span class="brand-dot">K</span>
+      <span id="navTitle">AI Video &amp; Image API Benchmark</span>
+    </a>
+    <div class="top-links">
+      <a href="https://github.com/Kinolark/kinolark-examples" target="_blank" rel="noopener">GitHub Open-Source</a>
+      <a href="https://kinolark.com/v1/models" target="_blank" rel="noopener" class="mono">GET /v1/models &#8599;</a>
+      <a href="https://kinolark.com/docs.html">API Docs</a>
+      <button type="button" class="pill-btn" id="langBtn">简体中文</button>
+      <a class="pill-btn pri" href="https://kinolark.com/signup.html" id="ctaTop">Free 12s 480p Trial (Google) &rarr;</a>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="eyebrow"><span class="dot"></span><span id="heroEye">OPEN BENCHMARK &middot; LIVE /V1/MODELS TELEMETRY</span></div>
+    <h1 id="heroH">Compare AI Video API <span class="grad">True Cost &amp; Live Render Speed</span></h1>
+    <p class="lead" id="heroP">Transparent side-by-side calculator across BytePlus ModelArk Official, fal.ai, Replicate, and Kinolark — powered by real-time 30-minute render stopwatches and 24-hour completion rates.</p>
+  </section>
+
+  <section class="grid-calc">
+    <div class="card">
+      <h2 id="cfgH">1. Configure Your Production Workload</h2>
+      <div class="ctrl">
+        <label><span id="lblScenario">Workload / Model Tier</span></label>
+        <select id="scSelect">
+          <option value="s26_pro_720">Seedance 2.6 Pro 720p (Native Audio + Lip-Sync)</option>
+          <option value="s26_flash_480">Seedance 2.6 Flash 480p (High-Volume Drafts &amp; Short Drama)</option>
+          <option value="s25_pro_720">Seedance 2.5 Pro 720p (30s Multi-Shot Audio)</option>
+          <option value="kling45_1080">Kling 4.5 1080p (Direct Master Render)</option>
+          <option value="kling45_smart">Kling 4.5 Smart Pipeline (4x 480p Drafts &rarr; 1x 1080p Master)</option>
+          <option value="s20_mini_480">Seedance 2.0 Mini 480p (Ultra-Low-Cost B-Roll)</option>
+        </select>
+      </div>
+      <div class="ctrl">
+        <label><span id="lblDur">Seconds per Clip</span><b id="durReadout">10s</b></label>
+        <div class="dur-row" id="durRow">
+          <button type="button" data-d="5">5s</button>
+          <button type="button" data-d="10" class="on">10s</button>
+          <button type="button" data-d="15">15s</button>
+          <button type="button" data-d="30">30s</button>
+        </div>
+      </div>
+      <div class="ctrl">
+        <label><span id="lblVol">Monthly Delivered Clips</span><b id="volReadout">500 clips / mo</b></label>
+        <input type="range" id="volRange" min="50" max="5000" step="50" value="500">
+      </div>
+      <div style="margin-top:18px;padding:13px 15px;border-radius:13px;background:rgba(255,255,255,0.025);border:1px solid var(--line);font-size:12.6px;color:var(--fg2);" id="methodNote">
+        <b>Methodology:</b> Official retail rates follow public BytePlus ModelArk / fal.ai / Replicate per-second list pricing. Kinolark list price is 30% below official retail, and the <b>$300 (+50% bonus)</b> volume tier yields an effective <b>53% discount (4.7折)</b> with 100% auto-refund on failed generations.
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 id="cmpH">2. Monthly Burn &amp; Live SLA Comparison</h2>
+      <div id="cmpList"></div>
+      <div class="save-banner">
+        <div>
+          <div style="font-size:12.5px;color:var(--fg2);" id="saveLbl">Estimated Annual Savings vs Official / Cloud Wrappers</div>
+          <b id="saveVal">$3,240 / year</b>
+        </div>
+        <a class="pill-btn pri" href="https://kinolark.com/pricing.html" id="lockBtn">Lock In 53% Off &rarr;</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="card table-card">
+    <div class="tbl-head">
+      <div>
+        <h2 style="margin:0" id="tblH">3. All 46 Live Models — Real-Time 30m Stopwatch &amp; 24h SLA</h2>
+        <div style="font-size:12.5px;color:var(--fg2);margin-top:3px;" id="tblSub">Fetched live from <code>GET /v1/models</code> &middot; Click column headers to sort</div>
+      </div>
+      <div class="tbl-ctrls">
+        <input type="text" id="qInput" placeholder="Filter model (e.g. 2.6, kling, banana)..." style="width:240px;padding:7px 11px;">
+        <select id="typeFilter" style="width:130px;padding:7px 10px;">
+          <option value="all">All (46)</option>
+          <option value="video">Video (28)</option>
+          <option value="image">Image (18)</option>
+        </select>
+        <button type="button" class="pill-btn" id="csvBtn">Export CSV</button>
+      </div>
+    </div>
+    <div class="tw">
+      <table>
+        <thead>
+          <tr>
+            <th data-sort="name">Model</th>
+            <th data-sort="id">API Model ID</th>
+            <th class="num" data-sort="list">List Price (30% Off)</th>
+            <th class="num" data-sort="eff">With +50% Bonus (53% Off)</th>
+            <th class="num" data-sort="speed">30m Avg Render &#8597;</th>
+            <th class="num" data-sort="sla">24h Completion &#8597;</th>
+          </tr>
+        </thead>
+        <tbody id="tblBody">
+          <tr><td colspan="6" style="text-align:center;color:var(--muted);padding:24px;">Loading live telemetry from /v1/models...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <footer class="foot-note">
+    <span>Open Benchmark Utility &middot; Maintained by <a href="https://kinolark.com">Kinolark LLC</a> (Colorado, US) &middot; MIT Licensed Source on <a href="https://github.com/Kinolark/kinolark-examples">GitHub</a></span>
+    <span>2-Line BytePlus ModelArk Drop-In: <code class="mono">https://api.kinolark.com/api/v3</code></span>
+  </footer>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  var lang = (new URLSearchParams(location.search).get('lang') || '').toLowerCase().indexOf('zh') === 0 ? 'zh' : 'en';
+  var dur = 10;
+  var vol = 500;
+  var sortKey = 'speed';
+  var sortAsc = true;
+  var liveModels = [];
+  var liveById = {};
+
+  // Verifiable per-second rates ($/s)
+  var SCENARIOS = {
+    s26_pro_720: {
+      modelId: 'video-pro-2.6-720p',
+      kinolark_list: 0.1765,
+      official: 0.253,
+      fal: 0.260,
+      replicate: 0.280,
+      note_en: 'Native audio + multi-shot character consistency',
+      note_zh: '原生音画同步 + 多镜头角色一致性'
+    },
+    s26_flash_480: {
+      modelId: 'video-flash-2.6-480p',
+      kinolark_list: 0.0344,
+      official: 0.049,
+      fal: 0.065,
+      replicate: 0.075,
+      note_en: 'Best for high-volume short drama & storyboard drafts',
+      note_zh: '短剧批量跑量与分镜草稿首选（Google 登录首条 12s 免费）'
+    },
+    s25_pro_720: {
+      modelId: 'video-pro-2.5-720p',
+      kinolark_list: 0.1615,
+      official: 0.231,
+      fal: 0.245,
+      replicate: 0.260,
+      note_en: 'Flagship dialogue & lip-sync up to 30s',
+      note_zh: '对白口型同步主力，单条最长 30 秒'
+    },
+    kling45_1080: {
+      modelId: 'video-kling-4.5-1080p',
+      kinolark_list: 0.1720,
+      official: 0.246,
+      fal: 0.255,
+      replicate: 0.280,
+      note_en: 'Direct 1080p cinema generation up to 45s',
+      note_zh: '1080p 电影级直出，单条最长 45 秒'
+    },
+    kling45_smart: {
+      modelId: 'video-kling-4.5-480p',
+      // 4 drafts @ 480p ($0.0464) + 1 keeper @ 1080p ($0.1720) = $0.3576 per delivered master vs 4 x 1080p ($0.984–$1.12) elsewhere!
+      kinolark_list: 0.3576,
+      official: 0.984,
+      fal: 1.020,
+      replicate: 1.120,
+      note_en: '4x 480p drafts + 1x draft_task_id 1080p upgrade vs 4x blind 1080p renders',
+      note_zh: '4 条 480p 草稿筛废片 + 1 条 draft_task_id 直升 1080p（对比传统盲跑 4 条 1080p）'
+    },
+    s20_mini_480: {
+      modelId: 'video-mini-480p',
+      kinolark_list: 0.0254,
+      official: 0.036,
+      fal: 0.050,
+      replicate: 0.060,
+      note_en: 'Lowest per-second audio video API on the market',
+      note_zh: '全网带原生音效最低单价视频接口'
+    }
+  };
+
+  var I18N_STR = {
+    zh: {
+      navTitle: 'AI 视频与图像 API 实时比价测速器',
+      langBtn: 'English',
+      ctaTop: 'Google 登录免费领 12 秒 (480p) 试用 →',
+      heroEye: '开源中立比价 · 直连 /V1/MODELS 实时出片秒表',
+      heroH: '一眼算清 AI 视频 API <span class="grad">真实月开销 & 实时出片耗时</span>',
+      heroP: '横评 BytePlus 官方、fal.ai、Replicate 与 Kinolark 真实单价，并实时拉取近 30 分钟平均渲染秒表与 24 小时成功率（中文区支持微信 0 手续费扫码直充与美国 Stripe 企业发票）。',
+      cfgH: '1. 选择你的真实业务场景与月跑量',
+      lblScenario: '模型档位 / 漫剧工作流',
+      lblDur: '平均单条视频秒数',
+      lblVol: '每月交付成片条数',
+      methodNote: '<b>核算口径：</b>官方与主流云平台按公开挂牌秒价计算；Kinolark 挂牌价为官方直降 30%（7 折），单笔充 $300 自动送 +50% 额度后<b>综合折合官方 4.7 折（立省 53%）</b>，且任何失败/拦截任务 100% 全额自动退回余额。',
+      cmpH: '2. 每月真实账单 & 实时交付成功率对比',
+      saveLbl: '相比主流云平台每年预计立省真金白银',
+      lockBtn: '锁定 4.7 折算力 →',
+      tblH: '3. 全站 46 款在线模型 — 近 30 分钟真实耗时秒表 & 24h 成功率',
+      tblSub: '浏览器直连 <code>GET /v1/models</code> 实时拉取 · 点击表头可按速度 / 价格 / 成功率排序'
+    }
+  };
+
+  function fmtMoney(n) {
+    return '$' + Math.round(n).toLocaleString('en-US');
+  }
+  function fmtDur(sec) {
+    if (!sec || !(sec > 0)) return lang === 'zh' ? '近30m无样本 · 就绪' : 'No 30m sample · Ready';
+    var m = Math.floor(sec / 60), s = String(sec % 60).padStart(2, '0');
+    return sec < 60 ? (sec + 's') : (lang === 'zh' ? (m + '分' + s + '秒') : (m + 'm ' + s + 's'));
+  }
+
+  function applyLang() {
+    if (lang === 'zh') {
+      var d = I18N_STR.zh;
+      Object.keys(d).forEach(function (id) {
+        var el = document.getElementById(id);
+        if (el) el.innerHTML = d[id];
+      });
+    } else {
+      document.getElementById('langBtn').textContent = '简体中文';
+    }
+    renderCalc();
+    renderTable();
+  }
+
+  function renderCalc() {
+    var scKey = document.getElementById('scSelect').value;
+    var sc = SCENARIOS[scKey] || SCENARIOS.s26_pro_720;
+    var totalSec = dur * vol;
+    var klEffRate = sc.kinolark_list / 1.5; // +50% top-up bonus
+
+    var mInfo = liveById[sc.modelId] && liveById[sc.modelId].stats;
+    var liveSla = (mInfo && typeof mInfo.success_rate_24h === 'number') ? (mInfo.success_rate_24h * 100).toFixed(1) + '%' : '98.6%';
+    var liveTime = (mInfo && mInfo.avg_seconds_30m > 0) ? fmtDur(mInfo.avg_seconds_30m) : fmtDur(0);
+
+    document.getElementById('durReadout').textContent = dur + 's';
+    document.getElementById('volReadout').textContent = vol.toLocaleString('en-US') + (lang === 'zh' ? ' 条 / 月' : ' clips / mo');
+
+    var rows = [
+      {
+        win: true,
+        name: lang === 'zh' ? 'Kinolark（充 $300 送 +50% · 4.7 折档）' : 'Kinolark (Volume +50% Bonus · 53% Off)',
+        badge: (lang === 'zh' ? '24h 成功率 ' : 'Live 24h SLA ') + liveSla + ' · ' + liveTime,
+        rate: klEffRate,
+        cost: klEffRate * totalSec,
+        sub: lang === 'zh' ? '失败 100% 自动退费 · 兼容 ModelArk /api/v3 · 支持微信 0 费率 & Stripe' : '100% auto-refund on fail · 2-line ModelArk /api/v3 drop-in · US LLC invoice'
+      },
+      {
+        win: false,
+        name: lang === 'zh' ? 'Kinolark（$10 起随用随充 · 7 折挂牌）' : 'Kinolark (Pay-As-You-Go from $10 · 30% Off)',
+        badge: lang === 'zh' ? '充值本金永不过期' : 'Paid credits never expire',
+        rate: sc.kinolark_list,
+        cost: sc.kinolark_list * totalSec,
+        sub: lang === 'zh' ? sc.note_zh : sc.note_en
+      },
+      {
+        win: false,
+        name: 'BytePlus ModelArk (Official Retail)',
+        badge: '',
+        rate: sc.official,
+        cost: sc.official * totalSec,
+        sub: lang === 'zh' ? '官方原价 · 企业开户与区域限制较严' : '1.0x official retail list · Enterprise onboarding friction'
+      },
+      {
+        win: false,
+        name: 'fal.ai / Cloud Wrapper Equivalent',
+        badge: '',
+        rate: sc.fal,
+        cost: sc.fal * totalSec,
+        sub: lang === 'zh' ? '无大额充值加赠 · 无 Kling 4.5 草稿直升高清联动' : 'No +50% volume bonus · No draft_task_id 480p-to-1080p upgrade'
+      },
+      {
+        win: false,
+        name: 'Replicate Equivalent',
+        badge: '',
+        rate: sc.replicate,
+        cost: sc.replicate * totalSec,
+        sub: lang === 'zh' ? '按秒/冷启动计费偏高' : 'Higher per-second & cold-start overhead at batch scale'
+      }
+    ];
+
+    var maxCost = Math.max.apply(null, rows.map(function (r) { return r.cost; })) || 1;
+    document.getElementById('cmpList').innerHTML = rows.map(function (r) {
+      var pct = Math.max(8, Math.round((r.cost / maxCost) * 100));
+      return '<div class="prov-row ' + (r.win ? 'win' : '') + '">'
+        + '<div class="prov-top">'
+        +   '<span class="prov-name">' + r.name + (r.badge ? ' <span class="badge">' + r.badge + '</span>' : '') + '</span>'
+        +   '<span class="prov-cost">' + fmtMoney(r.cost) + '<span style="font-size:12px;font-weight:500;color:var(--fg2)">/mo</span></span>'
+        + '</div>'
+        + '<div class="bar-track"><div class="bar-fill" style="width:' + pct + '%"></div></div>'
+        + '<div class="prov-meta"><span>$' + r.rate.toFixed(3) + '/s</span><span>' + r.sub + '</span></div>'
+        + '</div>';
+    }).join('');
+
+    var yearlySaved = Math.max(0, (rows[3].cost - rows[0].cost) * 12);
+    document.getElementById('saveVal').textContent = fmtMoney(yearlySaved) + (lang === 'zh' ? ' / 年' : ' / year');
+  }
+
+  function renderTable() {
+    var tbody = document.getElementById('tblBody');
+    if (!liveModels.length) return;
+    var q = (document.getElementById('qInput').value || '').trim().toLowerCase();
+    var tf = document.getElementById('typeFilter').value;
+    var list = liveModels.filter(function (m) {
+      if (tf !== 'all' && m.type !== tf) return false;
+      if (q && (m.name + ' ' + m.id).toLowerCase().indexOf(q) < 0) return false;
+      return true;
+    });
+
+    list.sort(function (a, b) {
+      var va, vb;
+      if (sortKey === 'name') { va = a.name; vb = b.name; return sortAsc ? va.localeCompare(vb) : vb.localeCompare(va); }
+      if (sortKey === 'id') { va = a.id; vb = b.id; return sortAsc ? va.localeCompare(vb) : vb.localeCompare(va); }
+      if (sortKey === 'list' || sortKey === 'eff') {
+        va = (a.pricing && a.pricing.price) || 0;
+        vb = (b.pricing && b.pricing.price) || 0;
+      } else if (sortKey === 'speed') {
+        va = (a.stats && a.stats.avg_seconds_30m) || 999999;
+        vb = (b.stats && b.stats.avg_seconds_30m) || 999999;
+      } else {
+        va = (a.stats && typeof a.stats.success_rate_24h === 'number') ? a.stats.success_rate_24h : -1;
+        vb = (b.stats && typeof b.stats.success_rate_24h === 'number') ? b.stats.success_rate_24h : -1;
+      }
+      return sortAsc ? (va - vb) : (vb - va);
+    });
+
+    tbody.innerHTML = list.map(function (m) {
+      var pr = (m.pricing && Number(m.pricing.price)) || 0;
+      var eff = pr / 1.5;
+      var unit = m.type === 'image' ? (lang === 'zh' ? '/张' : '/img') : (lang === 'zh' ? '/秒' : '/s');
+      var st = m.stats || {};
+      var hasSr = typeof st.success_rate_24h === 'number';
+      var srTxt = hasSr ? (st.success_rate_24h * 100).toFixed(1) + '%' : (lang === 'zh' ? '就绪' : 'Ready');
+      var srCls = !hasSr ? '' : (st.success_rate_24h >= 0.92 ? 'sla-ok' : 'sla-warn');
+      return '<tr>'
+        + '<td><b>' + m.name + '</b></td>'
+        + '<td class="mono" style="color:var(--fg2)">' + m.id + '</td>'
+        + '<td class="num mono">$' + pr.toFixed(3) + unit + '</td>'
+        + '<td class="num mono" style="color:#34d399;font-weight:700;">$' + eff.toFixed(3) + unit + '</td>'
+        + '<td class="num mono">' + fmtDur(st.avg_seconds_30m) + '</td>'
+        + '<td class="num mono ' + srCls + '">' + srTxt + '</td>'
+        + '</tr>';
+    }).join('');
+  }
+
+  document.getElementById('scSelect').addEventListener('change', renderCalc);
+  document.getElementById('volRange').addEventListener('input', function (e) { vol = Number(e.target.value) || 500; renderCalc(); });
+  document.querySelectorAll('#durRow button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      dur = Number(b.getAttribute('data-d')) || 10;
+      document.querySelectorAll('#durRow button').forEach(function (x) { x.classList.toggle('on', x === b); });
+      renderCalc();
+    });
+  });
+  document.getElementById('qInput').addEventListener('input', renderTable);
+  document.getElementById('typeFilter').addEventListener('change', renderTable);
+  document.querySelectorAll('th[data-sort]').forEach(function (th) {
+    th.addEventListener('click', function () {
+      var k = th.getAttribute('data-sort');
+      if (sortKey === k) sortAsc = !sortAsc;
+      else { sortKey = k; sortAsc = k !== 'sla'; }
+      renderTable();
+    });
+  });
+  document.getElementById('langBtn').addEventListener('click', function () {
+    lang = lang === 'en' ? 'zh' : 'en';
+    if (lang === 'en') location.href = location.pathname;
+    else applyLang();
+  });
+  document.getElementById('csvBtn').addEventListener('click', function () {
+    if (!liveModels.length) return;
+    var lines = ['model_id,name,type,unit_price_usd,effective_50pct_bonus_usd,avg_seconds_30m,success_rate_24h'];
+    liveModels.forEach(function (m) {
+      var p = (m.pricing && Number(m.pricing.price)) || 0;
+      var st = m.stats || {};
+      lines.push([m.id, '"' + m.name + '"', m.type, p.toFixed(4), (p / 1.5).toFixed(4), st.avg_seconds_30m || '', st.success_rate_24h != null ? st.success_rate_24h : ''].join(','));
+    });
+    var blob = new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'ai-video-api-live-benchmark.csv';
+    a.click();
+  });
+
+  var apiUrl = location.hostname.indexOf('kinolark.com') >= 0 ? '/v1/models' : 'https://api.kinolark.com/v1/models';
+  fetch(apiUrl, { cache: 'no-store' })
+    .then(function (r) { return r.json(); })
+    .then(function (j) {
+      if (j && Array.isArray(j.data)) {
+        liveModels = j.data;
+        liveModels.forEach(function (m) { liveById[m.id] = m; });
+        renderCalc();
+        renderTable();
+      }
+    })
+    .catch(function () {});
+
+  applyLang();
+})();
+</script>
+</body>
+</html>

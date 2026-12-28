@@ -1,0 +1,45 @@
+identity:
+  author: kinolark
+  name: kinolark
+  label:
+    en_US: Kinolark AI Video & Image
+    zh_Hans: Kinolark AI 视频与图像生成
+  description:
+    en_US: "Unified API for 46 AI Video & Image models: Seedance 2.6/2.5/2.0 (native audio), Kling 4.5 (480p draft to 1080p master), HappyWan, GPT Image 2.6, Nano Banana Pro, and Seedream 5.5 — 30% off official list prices."
+    zh_Hans: "统一接入 46 款 AI 视频与图像生成模型：Seedance 2.6/2.5/2.0（原生音频）、Kling 4.5（480p 草稿直升 1080p 母片）、HappyWan、GPT Image 2.6、Nano Banana Pro 与 Seedream 5.5，官方列表价 7 折起。"
+  icon: icon.svg
+  tags:
+    - image
+credentials_for_provider:
+  api_key:
+    type: secret-input
+    required: true
+    label:
+      en_US: Kinolark API Key
+      zh_Hans: Kinolark API 密钥
+    placeholder:
+      en_US: kl_...
+      zh_Hans: 请输入 kl_ 开头的 API 密钥
+    help:
+      en_US: Sign in at https://kinolark.com to create an API key (Google sign-in includes 1 free 12s Seedance 2.6 Flash (480p) video clip).
+      zh_Hans: 访问 https://kinolark.com 登录并创建 API 密钥（Google 登录自动赠送 1 条 12 秒 Seedance 2.6 Flash 免费视频额度）。
+    url: https://kinolark.com
+  api_base:
+    type: text-input
+    required: false
+    label:
+      en_US: API Base URL (Optional)
+      zh_Hans: API 基础地址（可选）
+    placeholder:
+      en_US: https://api.kinolark.com
+      zh_Hans: https://api.kinolark.com
+    help:
+      en_US: Leave blank to use the official endpoint https://api.kinolark.com.
+      zh_Hans: 留空则默认使用官方接口地址 https://api.kinolark.com。
+tools:
+  - tools/kinolark_video_generate.yaml
+  - tools/kinolark_kling_draft_upgrade.yaml
+  - tools/kinolark_image_generate.yaml
+extra:
+  python:
+    source: provider/kinolark.py
